@@ -1,66 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Discover affordable destinations, attraction tickets and flight deals around the world.">
-<title>Tripora — Travel More, Spend Less</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WanderCheap – Budget Travel Deals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#10251f;--green:#146b50;--mint:#e8f4ee;--lime:#c9f36a;--paper:#f7f8f4;--muted:#6d7b75;--line:#e1e8e2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#f7f8f4ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--green)}.navlinks{display:flex;gap:28px;color:#52635b;font-size:14px;font-weight:650}.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 20px;background:var(--green);color:white;font-weight:750;border:0;cursor:pointer}.navcta{padding:11px 18px}
-.hero{padding:76px 0 62px;background:radial-gradient(circle at 85% 25%,#d9efdf 0,transparent 30%),linear-gradient(130deg,#f7f8f4,#edf5ed)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}.eyebrow{display:inline-block;padding:8px 13px;background:#e2f0e7;color:var(--green);border-radius:30px;font-size:12px;font-weight:850;letter-spacing:1px;text-transform:uppercase}
-h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-3px;margin:20px 0}.hero h1 em{font-style:normal;color:var(--green)}.lead{font-size:17px;line-height:1.7;color:var(--muted);max-width:530px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
-.hero-art{min-height:360px;border-radius:30px;background:linear-gradient(145deg,#174d3b,#0c3027);padding:28px;position:relative;overflow:hidden;color:white;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 60px #173f2b24}
-.hero-art:before{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff30;border-radius:50%;right:-50px;top:-70px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
-.stamp{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c8e4d2}.globe{font-size:115px;text-align:center;filter:drop-shadow(0 14px 15px #0005)}.art-bottom{display:flex;justify-content:space-between;align-items:end;position:relative}.art-bottom strong{font-size:27px;max-width:230px;line-height:1.1}.art-bottom small{color:#c8e4d2}
-section{padding:68px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.section-head h2{font-size:34px;letter-spacing:-1.2px;margin:0 0 8px}.section-head p{margin:0;color:var(--muted)}
-.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 22px}.searchbar input,.searchbar select{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;min-width:180px;outline:none}.searchbar input{flex:1}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chip{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 15px;color:#52635b;cursor:pointer;font-weight:700}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 35px #10251f12}.photo{height:190px;display:grid;place-items:center;font-size:70px;background:linear-gradient(135deg,#d9eadf,#b9d8c5);position:relative}.photo span{position:absolute;left:14px;top:14px;background:#ffffffeb;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:850;color:var(--green)}.card-body{padding:18px}.meta{font-size:12px;color:var(--muted);font-weight:700}.card h3{font-size:20px;margin:8px 0}.card p{font-size:14px;color:var(--muted);line-height:1.5;min-height:42px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}.price{font-weight:900;font-size:17px}.price small{display:block;color:var(--muted);font-size:11px;font-weight:600}.smallbtn{background:var(--mint);color:var(--green);padding:10px 13px;border-radius:30px;font-size:12px;font-weight:850}
-.flight-band{background:#10251f;color:white;border-radius:26px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.flight-band h2{font-size:30px;margin:0 0 8px}.flight-band p{color:#c3d2ca;margin:0;line-height:1.6}.flight-band .btn{background:var(--lime);color:var(--ink)}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.how{padding:23px;background:white;border:1px solid var(--line);border-radius:18px}.num{width:36px;height:36px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:900}.how h3{margin:16px 0 8px}.how p{color:var(--muted);line-height:1.6;font-size:14px}
-footer{background:#0b2019;color:white;padding:35px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot p{color:#b9c9c0;font-size:13px}
-.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:18px}
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:300px}.cards{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
-@media(max-width:560px){.cards,.how-grid{grid-template-columns:1fr}.section-head{display:block}.flight-band{grid-template-columns:1fr}.hero{padding-top:48px}.hero-art{min-height:270px}.globe{font-size:85px}.nav{height:66px}section{padding:50px 0}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e4eef9;--card:#ffffff;--tx:#0a1f33;--mut:#4a627a;--bd:#b9d0e8;--ac:#0b57a4;--ac2:#0f2a43;--hero:linear-gradient(160deg,#d6e9fb,#f3f9ff 70%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#e4eef9;--card:#ffffff;--tx:#0a1f33;--mut:#4a627a;--bd:#b9d0e8;--ac:#0b57a4;--hero:linear-gradient(160deg,#d6e9fb,#f3f9ff 70%)}}
+:root[data-theme="dark"]{--bg:#e4eef9;--card:#ffffff;--tx:#0a1f33;--mut:#4a627a;--bd:#b9d0e8;--ac:#0b57a4;--hero:linear-gradient(160deg,#d6e9fb,#f3f9ff 70%)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at 8% 25%,#bfdcf8aa 0,transparent 30%),radial-gradient(circle at 92% 55%,#d9d2f7aa 0,transparent 32%),radial-gradient(circle at 20% 90%,#c9ecf5aa 0,transparent 28%),radial-gradient(#1472c428 1.5px,transparent 1.6px);background-size:auto,auto,auto,28px 28px;background-attachment:fixed;color:var(--tx);font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.hero{background:linear-gradient(135deg,#072a52,#14568f);color:#fff;padding:48px 20px 56px;text-align:center}
+.hero h1{margin:0 0 8px;font-family:Pacifico,cursive;font-weight:400;font-size:clamp(32px,6vw,52px)}
+.hero p{margin:0 auto 22px;max-width:560px;opacity:.9}
+.search{display:flex;gap:8px;max-width:560px;margin:0 auto}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:11px 14px;width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#dcd5f5;border:3px solid;border-color:#f6f3ff #9b8ed8 #9b8ed8 #f6f3ff;border-radius:14px;box-shadow:0 6px 0 #7f70c4,0 14px 20px #0a1f3340;transition:transform .15s,box-shadow .15s;overflow:hidden;display:flex;flex-direction:column}
+.top{height:96px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.grid{perspective:1200px}
+@keyframes revolve{from{opacity:0;transform:rotateY(-100deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes coin{to{transform:rotateY(360deg)}}
+.card{animation:revolve .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*90ms)}
+.em{display:inline-block;animation:coin 5s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes ring{to{--a:360deg}}
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:11px;padding:3px;pointer-events:none;background:conic-gradient(from var(--a),#1472c4,#7f70c4,#3ac0e0,#f59e0b,#1472c4);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 4s linear infinite}
+@media (prefers-reduced-motion:reduce){.card,.em,.card::after{animation:none}}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.card h3{margin:0;font-family:"Dancing Script",cursive;font-weight:700;font-size:23px;line-height:1.2}
+.card p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.price{font-weight:700;font-size:18px}.price small{font-weight:400;color:var(--mut);font-size:12px}
+.btn{background:var(--ac);color:#fff;text-decoration:none;font-weight:700;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-weight:700;font-size:14px;box-shadow:0 4px 0 #063a73;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #063a73}
+.card:hover{transform:translateY(-3px);box-shadow:0 9px 0 #7f70c4,0 18px 24px #0a1f3340}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.empty{text-align:center;color:var(--mut);padding:40px}
+.modal{position:fixed;inset:0;background:#0a1f3399;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 0 #7f70c4}
+.mbox h2{margin:0;font-family:Pacifico,cursive;font-weight:400;color:var(--ac)}
+.mbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.mrow{display:flex;gap:10px;margin-top:4px}
+.admin{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:20px;display:none}
+.admin.show{display:block}
+.admin form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.admin .full{grid-column:1/-1}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px}
+footer a{color:var(--ac);cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#">trip<span>ora.</span></a><nav class="navlinks"><a href="#destinations">Destinations</a><a href="#flights">Flight deals</a><a href="#how">How it works</a></nav><a class="navcta" href="#destinations">Explore deals ↗</a></div></header>
-<main>
-<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">Your smarter travel guide</span><h1>Travel more.<br><em>Spend less.</em></h1><p class="lead">Discover budget-friendly countries, famous attractions and affordable flight options. Find a deal you like and book directly through the trusted website link.</p><div class="hero-actions"><a class="btn" href="#destinations">Explore destinations ↗</a><a class="btn secondary" href="#flights">Find cheap flights</a></div></div><div class="hero-art"><div class="stamp">A world of value · Curated for you</div><div class="globe">🌍</div><div class="art-bottom"><strong>Your next trip is closer than you think.</strong><small>DISCOVER · COMPARE · GO</small></div></div></div></section>
+<header class="hero">
+  <h1>✈️ WanderCheap</h1>
+  <p>Hand-picked budget attractions, stays, tickets and flight deals – browse by country and book in one click.</p>
+  <div class="search"><input id="q" type="search" placeholder="Search places, countries, deals…" aria-label="Search"></div>
+  <div style="margin-top:16px"><button class="btn" id="plan" style="background:#fff;color:#072a52;box-shadow:0 4px 0 #b9d0e8">🧭 Plan my trip</button></div>
+</header>
 
-<section id="destinations"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Explore & save</span><h2>Popular places & tickets</h2><p>Handpicked attractions with direct booking links.</p></div></div>
-<div class="searchbar"><input id="search" type="search" placeholder="Search country, city or attraction…"><select id="country"><option value="all">All countries</option><option>UAE</option><option>Thailand</option><option>Malaysia</option><option>Singapore</option><option>India</option></select></div>
-<div class="filters"><button class="chip active" data-type="all">All deals</button><button class="chip" data-type="attraction">Attraction tickets</button><button class="chip" data-type="experience">Experiences</button></div>
-<div class="cards" id="cards"></div>
-<p class="note">Prices and availability can change. Always confirm the final price, dates, terms and currency on the booking partner's website before paying.</p>
-</div></section>
+<main class="wrap">
+  <section class="admin" id="admin">
+    <h3 style="margin-top:0">Manage deals</h3>
+    <p style="color:var(--mut);font-size:14px;margin-top:0">Add deals here. They are saved in this browser only. To make changes permanent for all visitors, click “Copy deals JSON” and paste it into the <code>DEALS</code> list near the top of the page’s code (or send it to me and I’ll republish).</p>
+    <form id="f">
+      <input name="title" placeholder="Title" required>
+      <select name="country" id="fc"></select>
+      <input name="newcountry" placeholder="…or new country name">
+      <select name="type"><option value="attraction">Attraction</option><option value="stay">Budget stay</option><option value="ticket">Attraction ticket</option><option value="flight">Cheap flight</option></select>
+      <input name="price" type="number" min="0" step="1" placeholder="Price (USD)" required>
+      <input name="emoji" placeholder="Emoji (e.g. 🏯)" maxlength="4">
+      <input class="full" name="link" type="url" placeholder="Booking link https://…" required>
+      <textarea class="full" name="desc" rows="2" placeholder="Short description"></textarea>
+      <button class="btn" type="submit">Add deal</button>
+      <button class="btn sec" type="button" id="copy">Copy deals JSON</button>
+    </form>
+    <div id="mine" style="margin-top:12px;font-size:14px"></div>
+  </section>
 
-<section id="flights" style="padding-top:0"><div class="wrap"><div class="flight-band"><div><h2>Looking for cheaper flights?</h2><p>Compare flight prices and choose the option that suits your dates and budget. You’ll be redirected to the flight search partner.</p></div><a class="btn" id="flightLink" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">Compare flights ↗</a></div></div></section>
-
-<section id="how"><div class="wrap"><div class="section-head"><div><span class="eyebrow">Simple & transparent</span><h2>How Tripora works</h2><p>You discover the deal. The booking partner handles the reservation.</p></div></div><div class="how-grid"><article class="how"><div class="num">1</div><h3>Explore deals</h3><p>Browse budget-friendly destinations, attraction tickets and travel experiences.</p></article><article class="how"><div class="num">2</div><h3>Check the details</h3><p>Review the latest price, date, availability, cancellation rules and provider details.</p></article><article class="how"><div class="num">3</div><h3>Book directly</h3><p>Tap the deal button to open the booking website in a new tab and complete your booking there.</p></article></div></div></section>
+  <div class="row" id="countries" aria-label="Countries"></div>
+  <div class="row" id="types"></div>
+  <div class="row">
+    <label style="color:var(--mut);font-size:14px">Max price: <strong id="pv">any</strong></label>
+    <input id="mp" type="range" min="0" max="500" step="10" value="500" style="max-width:200px;padding:0">
+    <select id="sort" style="max-width:170px"><option value="">Sort: Featured</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>No deals match your search. Try another country or filter.</div>
 </main>
-<footer><div class="wrap foot"><div><a class="brand" href="#">trip<span style="color:#c9f36a">ora.</span></a><p>Travel smart. Discover more. Spend less.</p></div><p>© 2026 Tripora. Independent travel-deal discovery website.</p></div></footer>
+<div class="modal" id="modal" hidden><div class="mbox"><h2>Plan your trip ✈️</h2>
+<label>Where do you want to go?<select id="pw"></select></label>
+<label>How do you want to go?<select id="ph"><option value="flight">By flight</option><option value="stay">Budget stay</option><option value="ticket">Attraction tickets</option><option value="attraction">Places to visit</option><option value="all">Show me everything</option></select></label>
+<label>What is your budget (USD)?<input id="pb" type="number" min="0" placeholder="e.g. 300"></label>
+<div class="mrow"><button class="btn" id="go">Find my deals</button><button class="btn sec" id="skip">Skip</button></div></div></div>
+<footer>Prices are indicative and may change. Booking happens on the partner’s website. · <a id="adm">Manage deals</a></footer>
+
 <script>
-// EDIT YOUR DEALS HERE. Replace each example URL with your own direct booking link.
-const deals = [
- {name:"Burj Khalifa At The Top",country:"UAE",city:"Dubai",type:"attraction",category:"Iconic landmark",price:"From ₹3,500",emoji:"🏙️",desc:"See Dubai from one of the world's best-known observation decks.",url:"https://www.getyourguide.com/"},
- {name:"Dubai Desert Safari",country:"UAE",city:"Dubai",type:"experience",category:"Desert experience",price:"From ₹1,800",emoji:"🐪",desc:"A memorable desert outing with activities and optional dinner.",url:"https://www.klook.com/"},
- {name:"Phi Phi Islands Tour",country:"Thailand",city:"Phuket",type:"experience",category:"Island tour",price:"From ₹2,200",emoji:"🏝️",desc:"Explore tropical scenery and beautiful island viewpoints.",url:"https://www.getyourguide.com/"},
- {name:"Petronas Twin Towers",country:"Malaysia",city:"Kuala Lumpur",type:"attraction",category:"City landmark",price:"From ₹900",emoji:"🌆",desc:"Visit the famous towers and enjoy panoramic city views.",url:"https://www.klook.com/"},
- {name:"Gardens by the Bay",country:"Singapore",city:"Singapore",type:"attraction",category:"Nature & gardens",price:"From ₹1,600",emoji:"🌳",desc:"Discover futuristic gardens, conservatories and Supertree Grove.",url:"https://www.getyourguide.com/"},
- {name:"Taj Mahal Entry",country:"India",city:"Agra",type:"attraction",category:"World heritage",price:"Check current price",emoji:"🕌",desc:"Plan a visit to India's celebrated marble monument.",url:"https://asi.payumoney.com/"},
+/* ===== EDIT HERE: add or change deals. type: attraction | stay | ticket | flight ===== */
+const DEALS = [
+ {title:"Eiffel Tower Summit Ticket",country:"France",type:"ticket",price:32,emoji:"🗼",desc:"Skip-the-line access to the summit with lift.",link:"https://example.com/eiffel"},
+ {title:"Montmartre Walking Tour",country:"France",type:"attraction",price:0,emoji:"🎨",desc:"Free self-guided stroll through artists’ Paris.",link:"https://example.com/montmartre"},
+ {title:"Hostel in Le Marais",country:"France",type:"stay",price:34,emoji:"🛏️",desc:"Clean dorm beds in the heart of Paris, per night.",link:"https://example.com/paris-hostel"},
+ {title:"Delhi → Paris Return Flight",country:"France",type:"flight",price:420,emoji:"✈️",desc:"Return economy fares from India, limited dates.",link:"https://example.com/del-par"},
+ {title:"Colombo Boutique Hotel",country:"Sri Lanka",type:"stay",price:28,emoji:"🏨",desc:"Budget rooms near Galle Face, breakfast included.",link:"https://example.com/colombo-hotel"},
+ {title:"Sigiriya Rock Fortress",country:"Sri Lanka",type:"ticket",price:30,emoji:"⛰️",desc:"Entry ticket to the ancient rock citadel.",link:"https://example.com/sigiriya"},
+ {title:"Mirissa Beach",country:"Sri Lanka",type:"attraction",price:0,emoji:"🏖️",desc:"Golden sand and whale watching season nearby.",link:"https://example.com/mirissa"},
+ {title:"Srinagar → Colombo Flight",country:"Sri Lanka",type:"flight",price:180,emoji:"✈️",desc:"One-stop fares at budget prices.",link:"https://example.com/sxr-cmb"},
+ {title:"Grand Palace Bangkok",country:"Thailand",type:"ticket",price:15,emoji:"🛕",desc:"Entry to Bangkok’s royal complex.",link:"https://example.com/grand-palace"},
+ {title:"Phi Phi Island Day Trip",country:"Thailand",type:"attraction",price:38,emoji:"🏝️",desc:"Speedboat tour with snorkelling and lunch.",link:"https://example.com/phi-phi"},
+ {title:"Sukhumvit Capsule Hotel",country:"Thailand",type:"stay",price:14,emoji:"🛌",desc:"Modern capsule beds near the BTS.",link:"https://example.com/bkk-capsule"},
+ {title:"Dubai Burj Khalifa At The Top",country:"UAE",type:"ticket",price:42,emoji:"🏙️",desc:"Observation deck, levels 124 and 125.",link:"https://example.com/burj"},
+ {title:"Dubai Creek Abra Ride",country:"UAE",type:"attraction",price:1,emoji:"⛵",desc:"Traditional boat across the creek for pennies.",link:"https://example.com/abra"},
+ {title:"Gulmarg Gondola – Phase 1",country:"Kashmir, India",type:"ticket",price:0,inr:810,emoji:"🚡",desc:"Gulmarg to Kongdoori, about 9–10 min, roughly 8:30 AM–5:30 PM (weather permitting). Back in service since 25 June 2026. Fare varies ₹740–810 by source.",link:"https://example.com/gulmarg-gondola-1"},
+ {title:"Gulmarg Gondola – Phase 2 (Apharwat)",country:"Kashmir, India",type:"ticket",price:0,inr:1010,emoji:"🏔️",desc:"Kongdoori up to Apharwat Peak with snow views, until about 3:30 PM. Fare ₹950–1,010. Sells out in peak season – book early.",link:"https://example.com/gulmarg-gondola-2"},
+ {title:"Dal Lake Shikara Ride",country:"Kashmir, India",type:"attraction",price:0,inr:770,emoji:"🛶",desc:"Govt. rate about ₹770 per hour; sunset or private rides often quoted ₹1,000–1,500. Rides roughly 6 AM–6 PM.",link:"https://example.com/dal-shikara"},
+ {title:"Dal Lake & Floating Market",country:"Kashmir, India",type:"attraction",price:0,inr:0,emoji:"🏞️",desc:"Free to visit, open 24 hours. The floating vegetable market runs about 5–7 AM.",link:"https://example.com/dal-lake"},
+ {title:"Mughal Gardens (Shalimar, Nishat, Chashme Shahi)",country:"Kashmir, India",type:"ticket",price:0,inr:40,emoji:"🌷",desc:"Entry is roughly ₹20–50 per garden depending on the garden. Open about 9 AM–7 PM; hours vary by season.",link:"https://example.com/mughal-gardens"},
+ {title:"Pari Mahal",country:"Kashmir, India",type:"ticket",price:0,inr:20,emoji:"🏰",desc:"Seven-terraced garden palace above Dal Lake with city views. About ₹20 entry, open until early evening.",link:"https://example.com/pari-mahal"},
+ {title:"Gulmarg Day Trip from Srinagar",country:"Kashmir, India",type:"attraction",price:73,emoji:"🚗",desc:"8-hour private car and guide tour, free cancellation. Gondola tickets are not included in the price.",link:"https://example.com/gulmarg-day-trip"}
 ];
-const cards=document.getElementById("cards");let activeType="all";
-function render(){const q=document.getElementById("search").value.toLowerCase();const c=document.getElementById("country").value;const filtered=deals.filter(d=>(activeType==="all"||d.type===activeType)&&(c==="all"||d.country===c)&&`${d.name} ${d.country} ${d.city} ${d.category}`.toLowerCase().includes(q));
-cards.innerHTML=filtered.length?filtered.map(d=>`<article class="card"><div class="photo">${d.emoji}<span>${d.country} · ${d.city}</span></div><div class="card-body"><div class="meta">${d.category.toUpperCase()}</div><h3>${d.name}</h3><p>${d.desc}</p><div class="card-foot"><div class="price">${d.price}<small>Indicative price · verify online</small></div><a class="smallbtn" href="${d.url}" target="_blank" rel="noopener noreferrer">View deal ↗</a></div></div></article>`).join(""):'<p>No deals match your search. Try another country or keyword.</p>';}
-document.getElementById("search").addEventListener("input",render);document.getElementById("country").addEventListener("change",render);
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeType=b.dataset.type;render();}));
-render();
+const RATE=88;DEALS.forEach(d=>{if(d.inr!=null)d.price=Math.round(d.inr/RATE)});
+/* ========================================================== */
+const TYPES={all:"All",attraction:"🏛️ Attractions",stay:"🛏️ Budget stays",ticket:"🎟️ Tickets",flight:"✈️ Flights"};
+const COL={attraction:"#cfe6fb",stay:"#d6f0f7",ticket:"#dbe5fb",flight:"#cdeefb"};
+let mine=[];try{mine=JSON.parse(localStorage.getItem("wc_mine")||"[]")}catch(e){}
+const all=()=>DEALS.concat(mine);
+const S={country:"All",type:"all"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function chips(){
+  const cs=["All",...new Set(all().map(d=>d.country))].sort((a,b)=>a==="All"?-1:b==="All"?1:a.localeCompare(b));
+  $("countries").innerHTML=cs.map(c=>`<button class="chip ${S.country===c?"on":""}" data-c="${esc(c)}">${c==="All"?"🌍 All countries":esc(c)}</button>`).join("");
+  $("types").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button class="chip ${S.type===k?"on":""}" data-t="${k}">${v}</button>`).join("");
+  $("fc").innerHTML=cs.slice(1).map(c=>`<option>${esc(c)}</option>`).join("");
+  $("pw").innerHTML='<option value="All">Anywhere</option>'+cs.slice(1).map(c=>`<option>${esc(c)}</option>`).join("");
+}
+function render(){
+  const q=$("q").value.trim().toLowerCase(),mx=+$("mp").value,so=$("sort").value;
+  $("pv").textContent=mx>=500?"any":"$"+mx;
+  let r=all().filter(d=>(S.country==="All"||d.country===S.country)&&(S.type==="all"||d.type===S.type)&&(mx>=500||d.price<=mx)&&(!q||(d.title+d.country+d.desc+d.type).toLowerCase().includes(q)));
+  if(so)r.sort((a,b)=>so==="asc"?a.price-b.price:b.price-a.price);
+  $("grid").innerHTML=r.map((d,i)=>`<article class="card" style="--i:${i}"><div class="top" style="background:${COL[d.type]||"#8883"}"><span class="em">${esc(d.emoji||"📍")}</span></div><div class="body"><span class="tag">${esc(d.country)} · ${TYPES[d.type].replace(/^\S+\s/,"")}</span><h3>${esc(d.title)}</h3><p>${esc(d.desc||"")}</p><div class="foot"><span class="price">${d.inr!=null?(d.inr?"₹"+d.inr+" <small>≈$"+d.price+"</small>":"Free"):(d.price?"$"+d.price:"Free")}${d.type==="stay"?" <small>/night</small>":""}</span><a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener noreferrer sponsored">${d.type==="flight"?"View flight":d.type==="ticket"?"Get tickets":d.type==="stay"?"Book stay":"Explore"} →</a></div></div></article>`).join("");
+  $("empty").hidden=r.length>0;
+  $("mine").innerHTML=mine.length?"<strong>Your added deals:</strong> "+mine.map((d,i)=>`<span class="chip">${esc(d.title)} <a href="#" data-del="${i}" style="color:inherit">✕</a></span>`).join(" "):"";
+}
+function refresh(){chips();render()}
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.c){S.country=t.dataset.c;refresh()}
+  if(t.dataset.t){S.type=t.dataset.t;refresh()}
+  if(t.dataset.del!==undefined){e.preventDefault();mine.splice(+t.dataset.del,1);save();refresh()}
+});
+["q","mp","sort"].forEach(i=>$(i).addEventListener("input",render));
+$("adm").onclick=()=>$("admin").classList.toggle("show");
+function save(){try{localStorage.setItem("wc_mine",JSON.stringify(mine))}catch(e){}}
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  mine.push({title:f.get("title"),country:(f.get("newcountry")||f.get("country")||"Other").trim(),type:f.get("type"),price:+f.get("price"),emoji:f.get("emoji")||"",desc:f.get("desc"),link:f.get("link")});
+  save();e.target.reset();refresh();
+});
+$("copy").onclick=async()=>{
+  const txt=JSON.stringify(all(),null,1);
+  try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this JSON:",txt)}
+  setTimeout(()=>$("copy").textContent="Copy deals JSON",1800);
+};
+const modal=$("modal");
+function openM(){modal.hidden=false}
+function closeM(){modal.hidden=true;try{sessionStorage.setItem("wc_seen","1")}catch(e){}}
+$("plan").onclick=openM;$("skip").onclick=closeM;
+$("go").onclick=()=>{S.country=$("pw").value;S.type=$("ph").value;const b=+$("pb").value;$("mp").value=b>0?Math.min(b,500):500;$("q").value="";refresh();closeM();$("grid").scrollIntoView({behavior:"smooth"})};
+let seen=false;try{seen=sessionStorage.getItem("wc_seen")}catch(e){}
+refresh();if(!seen)openM();
 </script>
 </body>
 </html>
